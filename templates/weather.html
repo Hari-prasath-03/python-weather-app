@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link
+      href="{{ url_for('static', filename='styles/style.css') }}"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="weather-card">
+        <h1>{{ heading }}</h1>
+        
+        <div class="weather-info">
+          <p class="coordinates">
+            <span>lat: {{ lat }}</span> 
+            <span>lon: {{ lon }}</span>
+          </p>
+          
+          <p class="status">
+            Status: {{ status }}
+          </p>
+          
+          <p class="temperature">
+            <span>Fahrenheit: {{ temperature }}°F</span>
+            <span>Feels like: {{ feels_like }}°F</span>
+          </p>
+          
+          <p>
+            <span>Humidity: {{ humidity }}%</span>
+          </p>
+          
+          <p>
+            <span>Wind Speed: {{ wind_speed }} m/s</span>
+          </p>
+        </div>
+        
+        <form action="/weather">
+          <label for="city">Enter Another City:</label>
+          <input
+            type="text"
+            id="city"
+            name="city"
+            placeholder="Enter city name (e.g., Paris, Tokyo)"
+            required
+          />
+          <button type="submit">Get Weather</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

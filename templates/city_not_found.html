@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>City Not Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="weather-card">
+            <h1>City Not Found</h1>
+            <p>We couldn't find the city you entered. Please check the spelling and try again.</p>
+            <form action="/weather">
+                <label for="city">Enter Another City:</label>
+                <input type="text" id="city" name="city" placeholder="Enter city name (e.g., Paris, Tokyo)" required>
+                <button type="submit">Get Weather</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
